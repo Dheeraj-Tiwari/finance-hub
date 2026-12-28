@@ -929,7 +929,8 @@
         var tag = item.isOverdue ? "OVERDUE (" + item.nextDueLabel + ")" : "DUE " + item.nextDueLabel;
         return "<div class='due-row" + (item.isOverdue ? " overdue" : "") + "'>" +
           "<div><b>" + esc(item.name) + "</b><div class='txn-sub'>" + esc(tag + " | " + inr(item.amount) + " | " + item.frequency) + "</div></div>" +
-          "<button type='button' class='btn-sm' onclick="payRecurring('" + esc(item.id) + "', this)">Mark Paid</button>" +
+          // "<button type='button' class='btn-sm' onclick="payRecurring('" + esc(item.id) + "', this)">Mark Paid</button>" +
+          "<button type='button' class='btn-sm' data-rec-id='" + esc(item.id) + "' onclick='payRecurring(this.dataset.recId, this)'>Mark Paid</button>" +
         "</div>";
       }).join("");
     } else {
